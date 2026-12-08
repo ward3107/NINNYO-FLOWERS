@@ -1066,7 +1066,18 @@
     }
   </style>
 <link rel="stylesheet" href="vasia-signature.css">
-</head>
+<style>
+.legal-nav{display:flex;flex-wrap:wrap;gap:12px 18px;flex-basis:100%;width:100%;align-items:center}
+.legal-nav a,.legal-notice a{color:var(--text);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.legal-nav a[href="/returns.html"]{font-weight:800}
+.legal-settings{flex-basis:100%;width:100%;scroll-margin-top:100px;padding:14px 0;color:var(--text)}
+.legal-settings h2{font:700 1rem Heebo,Arial,sans-serif;margin:0 0 6px}
+.legal-settings p{font-size:.9rem;margin:0 0 8px}
+.legal-actions{display:flex;flex-wrap:wrap;gap:10px}
+.legal-actions button{font:inherit;cursor:pointer;min-height:44px;padding:8px 14px;border:1px solid #4f5b47;border-radius:10px;background:#fffdf8;color:#293b2b}
+.legal-actions button:focus-visible,.legal-nav a:focus-visible,.legal-notice a:focus-visible{outline:3px solid #293b2b;outline-offset:3px}
+.legal-notice{color:var(--text);margin:0 0 14px;line-height:1.65;text-align:start}
+</style></head>
 <body>
   <a class="skip-link" href="#home">דילוג לתוכן</a>
 
@@ -1257,7 +1268,8 @@
             <div class="quick-order" aria-labelledby="quickTitle">
               <div class="quick-order-head"><div><strong id="quickTitle">שלחו את פרטי המשלוח בוואטסאפ</strong><br><small id="fridayDate">לשישי הקרוב</small></div><small class="badge">פחות מדקה</small></div>
               <div class="selected-chip" id="selectedBouquet" aria-live="polite"><span aria-hidden="true">🌸</span><span>הזרים שנבחרו: <strong id="cartSummary"></strong></span><button type="button" class="sc-x" id="clearBouquet" aria-label="ניקוי הזרים שנבחרו">✕</button></div>
-              <form id="quickForm">
+              <form id="quickForm" aria-describedby="orderPrivacy">
+                <p id="orderPrivacy" class="privacy-note legal-notice">הפרטים נמסרים מרצונכם לצורך בירור הזמנה ותיאום מסירה מול NINNYO FLOWERS (052-263-6363). ללא מידע הדרוש למסירה ייתכן שלא ניתן להשלים הזמנה. בלחיצה על הכפתור הפרטים יועברו לשירות WhatsApp כחלק מקישור, גם לפני שתשלחו הודעה; בית העסק יקבל את ההודעה לאחר שליחתה. מסרו רק פרטי מקבל שמותר לכם למסור, ללא מידע רגיש או פרטי אשראי. ניתן לבקש עיון או תיקון מידע ולפנות בטלפון במקום להשתמש בטופס. <a href="/privacy.html">מדיניות פרטיות</a> · <a href="/terms.html">תנאי רכישה</a>.</p>
                 <div class="form-grid">
                   <div class="field">
                     <label for="recipient">למי שולחים?</label>
@@ -1295,7 +1307,7 @@
                   </div>
                 </div>
                 <button class="btn btn-primary" type="submit" style="width:100%;margin-top:14px">שלחו פרטים בוואטסאפ</button>
-                <p class="privacy-note">הפרטים לא נשמרים באתר — הם רק מצורפים להודעת הוואטסאפ שתיפתח אצלכם.</p>
+                <p class="privacy-note">זוהי בקשת הזמנה בלבד. המחיר הכולל, הזמינות ומועד המסירה יאושרו מול העסק לפני התשלום.</p>
               </form>
             </div>
           </div>
@@ -1475,7 +1487,8 @@
   <footer>
     <div class="container footer-row">
       <div><div class="mini-brand" style="margin-bottom:12px"><strong>NINNYO</strong><span>FLOWERS</span></div><span>פרחים • משלוחים • רגעים מיוחדים</span></div>
-      <div class="footer-social"><a href="https://www.instagram.com/ninio_flowers/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ninio_flowers" target="_blank" rel="noopener">TikTok</a><a href="mailto:shlimanda91@gmail.com">Email</a><a href="/accessibility.html">הצהרת נגישות</a></div>
+      <div class="footer-social"><a href="https://www.instagram.com/ninio_flowers/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ninio_flowers" target="_blank" rel="noopener">TikTok</a><a href="mailto:shlimanda91@gmail.com">Email</a></div>
+      <nav class="legal-nav" aria-label="מידע משפטי ושירות לקוחות"><a href="/accessibility.html">הצהרת נגישות</a><a href="/privacy.html">מדיניות פרטיות</a><a href="/terms.html">תקנון ותנאי רכישה</a><a href="/shipping.html">משלוחים ואספקה</a><a href="/returns.html">ביטול עסקה והחזרות</a><a href="/cookies.html">עוגיות ומדידת שימוש</a></nav><section id="privacy-settings" class="legal-settings" aria-labelledby="privacySettingsTitle"><h2 id="privacySettingsTitle">הגדרות פרטיות</h2><p>מדידת השימוש היא אופציונלית. ניתן להשתמש באתר גם בלעדיה.</p><p id="analyticsStatus" role="status" aria-live="polite">מדידה כבויה כברירת מחדל.</p><div class="legal-actions"><button type="button" id="analyticsAllow">אפשר מדידה</button><button type="button" id="analyticsDeny">ללא מדידה</button></div></section>
       <div class="blessing">שבת שלום ומבורכת ♡</div>
 <nav class="vasia-signature" data-vasia-signature data-tone="auto" dir="ltr" aria-label="vasia dev. — website and contact links">
   <img class="vasia-artwork" src="brand/vasia-dev-signature.png" width="373" height="259" alt="vasia dev. — digital solutions, branding and website design" loading="lazy" decoding="async">
@@ -1886,7 +1899,7 @@
         const phoneLine = phone ? ('\nטלפון המקבל/ת: ' + phone) : '';
         const senderLine = sender ? ('\nשם השולח/ת: ' + sender) : '';
         const msg=`שלום, הגעתי דרך האתר של NINNYO FLOWERS 🌸\nאשמח להזמין משלוח פרחים.${pick}\n\nמתי: ${timingLine}\nלמי שולחים: ${who}${occasionLine}\nיעד: ${dest}${phoneLine}\nמשלוח סודי: ${secret}${senderLine}\nהערות: ${notes}\n\nאשמח לבדוק זמינות.`;
-        window.open('https://wa.me/972522636363?text='+encodeURIComponent(msg),'_blank','noopener');
+        window.open('https://wa.me/972522636363?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
       });
 
       /* ---------- Seasonal promo banner ----------
@@ -1924,8 +1937,29 @@
     })();
   </script>
 
-  <!-- Cloudflare Web Analytics (cookieless, no personal data, no consent banner needed) -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "30e2947fa98949729042cfd39027c22e"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+  <script>
+  (function(){
+    'use strict';
+    var key='ninnyo-analytics-v1', choice=null;
+    try{choice=localStorage.getItem(key)}catch(e){}
+    var status=document.getElementById('analyticsStatus');
+    function load(){
+      if(document.getElementById('optionalAnalytics'))return;
+      var s=document.createElement('script');s.id='optionalAnalytics';s.defer=true;
+      s.src='https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon',"{\"token\": \"30e2947fa98949729042cfd39027c22e\"}");
+      document.body.appendChild(s);
+    }
+    function show(){status.textContent=choice==='allow'?'מדידה מותרת.':'מדידה כבויה.'}
+    function save(value){
+      var previous=choice;choice=value;
+      try{localStorage.setItem(key,value)}catch(e){choice='deny';status.textContent='לא ניתן לשמור העדפה בדפדפן. מדידה לא תופעל מחדש.';if(previous==='allow')location.reload();return}
+      show();if(value==='allow')load();else if(previous==='allow')location.reload();
+    }
+    document.getElementById('analyticsAllow').addEventListener('click',function(){save('allow')});
+    document.getElementById('analyticsDeny').addEventListener('click',function(){save('deny')});
+    show();if(choice==='allow')load();
+  })();
+  </script>
 </body>
 </html>
