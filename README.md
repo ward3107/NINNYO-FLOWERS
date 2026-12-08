@@ -85,3 +85,6 @@ aggressively — after a change, re-scrape in the
 [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
 (twice — the first scrape only queues the image), and for WhatsApp share the
 URL once with a query suffix (e.g. `?v=2`) to bypass its cache.
+
+## Legal pages
+See `docs/LEGAL_RELEASE_CHECKLIST.md` for the outstanding compliance verification checklist. Optional Cloudflare analytics is opt-in from footer privacy settings. The WhatsApp order flow remains unchanged except for the added notice and noreferrer.

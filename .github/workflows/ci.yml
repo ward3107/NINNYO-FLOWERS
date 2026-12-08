@@ -28,5 +28,5 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
-      - run: python .github/scripts/check-static.py index.html
+      - run: python .github/scripts/check-static.py index.html accessibility.html privacy.html terms.html returns.html shipping.html cookies.html
       - run: node --check api/og.js
