@@ -88,3 +88,6 @@ URL once with a query suffix (e.g. `?v=2`) to bypass its cache.
 
 ## Legal pages
 See `docs/LEGAL_RELEASE_CHECKLIST.md` for the outstanding compliance verification checklist. Optional Cloudflare analytics is opt-in from footer privacy settings. The WhatsApp order flow remains unchanged except for the added notice and noreferrer.
+
+### Mobile bloom
+The mobile image has its own sticky viewport and approximately 1.25 viewport heights of native scroll runway (minimum 640 px), with a final hold. The copy follows the story. A skip link and reduced-motion fallback avoid trapping visitors. CI checks short, tall, landscape and reduced-motion Chromium viewports.

@@ -7,10 +7,18 @@
     p=clamp(p);
     return { opening:smooth(.04,.52,p), bloom:smooth(.47,.91,p), progress:p, scale:1+.035*p };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports={layers}; return; }
+  // Finish the bloom before the sticky figure releases, leaving a visible final hold.
+  function progressForTravel(scrolled,travel,holdFraction) {
+    return clamp(scrolled/Math.max(1,travel*(1-holdFraction)));
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports={layers,progressForTravel}; return; }
   const hero=document.querySelector('.hero');
   if(!hero) return;
   const stage=hero.querySelector('.hero-grid');
+  const story=hero.querySelector('.bloom-visual-story');
+  const photoStage=hero.querySelector('.hero-media');
+  const mobileHint=document.getElementById('bloomMobileHint');
+  const mobile=window.matchMedia('(max-width: 640px), (max-width: 950px) and (max-height: 520px)');
   const frames=Array.from(hero.querySelectorAll('.hero-frame'));
   const label=document.getElementById('bloomStageLabel');
   const number=document.getElementById('bloomStageNumber');
@@ -29,15 +37,18 @@
       number.textContent=['01','02','03'][index];
       label.textContent=['ניצן','תחילת פריחה','פריחה מלאה'][index];
       if(cue) cue.firstElementChild.textContent=index===2?'לגלות את הזרים שלנו':'גללו, ותנו לפרח להיפתח';
+      if(mobileHint) mobileHint.textContent=index===2?'הפרח נפתח — המשיכו לגלות את הזרים':'גללו בעדינות ותראו את הפרח נפתח';
     }
   }
   function render() {
     frame=0;
     if(!enabled) return;
-    const rect=hero.getBoundingClientRect();
-    const travel=Math.max(1,hero.offsetHeight-stage.offsetHeight);
-    const distance=travel>5?travel:Math.max(120,Math.min(stage.offsetHeight*.42,330));
-    paint(clamp(-rect.top/distance));
+    const isMobile=mobile.matches && story && photoStage;
+    const runway=isMobile?story:hero;
+    const pinned=isMobile?photoStage:stage;
+    const travel=Math.max(1,runway.offsetHeight-pinned.offsetHeight);
+    const scrolled=-runway.getBoundingClientRect().top;
+    paint(progressForTravel(scrolled,travel,isMobile?.27:.12));
   }
   function schedule() { if(enabled&&!frame) frame=requestAnimationFrame(render); }
   function configure() {
