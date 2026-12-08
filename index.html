@@ -1163,7 +1163,7 @@
         <div class="section-head">
           <span class="eyebrow reveal">הקטלוג שלנו</span>
           <h2 class="reveal">בחרו את הזר שלכם</h2>
-          <p class="lead reveal">כל זר בעבודת יד. אפשר לבחור כמה זרים שרוצים — ואנחנו דואגים לשאר. כל הזרים ב־<strong>79 ₪</strong> לזר, כולל משלוח בתוך פתח תקווה.</p>
+          <p class="lead reveal">כל זר בעבודת יד. אפשר לבחור כמה זרים שרוצים — ואנחנו דואגים לשאר. כל הזרים ב־<strong>79 ₪</strong> לזר, כולל משלוח בתוך פתח תקווה בימי שישי. במועד אחר יש לתאם מחיר מול העסק.</p>
           <span class="real-photo-note reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>צילום אמיתי מהדוכן שלנו</span>
         </div>
         <div class="bouquet-grid stagger reveal" id="bouquetGrid" role="group" aria-label="בחירת זר">
@@ -1269,7 +1269,7 @@
               <div class="quick-order-head"><div><strong id="quickTitle">שלחו את פרטי המשלוח בוואטסאפ</strong><br><small id="fridayDate">לשישי הקרוב</small></div><small class="badge">פחות מדקה</small></div>
               <div class="selected-chip" id="selectedBouquet" aria-live="polite"><span aria-hidden="true">🌸</span><span>הזרים שנבחרו: <strong id="cartSummary"></strong></span><button type="button" class="sc-x" id="clearBouquet" aria-label="ניקוי הזרים שנבחרו">✕</button></div>
               <form id="quickForm" aria-describedby="orderPrivacy">
-                <p id="orderPrivacy" class="privacy-note legal-notice">הפרטים נמסרים מרצונכם לצורך בירור הזמנה ותיאום מסירה מול NINNYO FLOWERS (052-263-6363). ללא מידע הדרוש למסירה ייתכן שלא ניתן להשלים הזמנה. בלחיצה על הכפתור הפרטים יועברו לשירות WhatsApp כחלק מקישור, גם לפני שתשלחו הודעה; בית העסק יקבל את ההודעה לאחר שליחתה. מסרו רק פרטי מקבל שמותר לכם למסור, ללא מידע רגיש או פרטי אשראי. ניתן לבקש עיון או תיקון מידע ולפנות בטלפון במקום להשתמש בטופס. <a href="/privacy.html">מדיניות פרטיות</a> · <a href="/terms.html">תנאי רכישה</a>.</p>
+                <p id="orderPrivacy" class="privacy-note legal-notice">הפרטים נמסרים מרצונכם לצורך בירור הזמנה ותיאום מסירה מול NINNYO FLOWERS (052-263-6363). ללא מידע הדרוש למסירה ייתכן שלא ניתן להשלים הזמנה. בלחיצה על הכפתור הפרטים יועברו לשירות WhatsApp כחלק מקישור, גם לפני שתשלחו הודעה; בית העסק יקבל את ההודעה לאחר שליחתה. מסרו רק פרטי מקבל שמותר לכם למסור, ללא מידע רגיש או פרטי אשראי. המידע עשוי להימסר גם לספקי משלוח ותשלום לצורך ביצוע ההזמנה. ניתן לבקש עיון או תיקון מידע ולפנות בטלפון או בדוא״ל shlimanda91@gmail.com במקום להשתמש בטופס. <a href="/privacy.html">מדיניות פרטיות</a> · <a href="/terms.html">תנאי רכישה</a>.</p>
                 <div class="form-grid">
                   <div class="field">
                     <label for="recipient">למי שולחים?</label>
@@ -1953,7 +1953,7 @@
     function show(){status.textContent=choice==='allow'?'מדידה מותרת.':'מדידה כבויה.'}
     function save(value){
       var previous=choice;choice=value;
-      try{localStorage.setItem(key,value)}catch(e){choice='deny';status.textContent='לא ניתן לשמור העדפה בדפדפן. מדידה לא תופעל מחדש.';if(previous==='allow')location.reload();return}
+      try{localStorage.setItem(key,value)}catch(e){choice='deny';status.textContent='לא ניתן לשמור העדפה בדפדפן. מדידה לא תופעל מחדש.';if(previous==='allow'){var node=document.getElementById('optionalAnalytics');if(node)node.remove();}return}
       show();if(value==='allow')load();else if(previous==='allow')location.reload();
     }
     document.getElementById('analyticsAllow').addEventListener('click',function(){save('allow')});
