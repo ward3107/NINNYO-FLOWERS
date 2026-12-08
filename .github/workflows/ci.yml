@@ -30,3 +30,5 @@ jobs:
           node-version: '22'
       - run: python .github/scripts/check-static.py index.html accessibility.html privacy.html terms.html returns.html shipping.html cookies.html
       - run: node --check api/og.js
+      - run: node --check bloom-motion.js
+      - run: node .github/scripts/test-bloom.cjs
