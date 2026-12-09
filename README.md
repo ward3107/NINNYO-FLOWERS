@@ -22,7 +22,7 @@ Ordering runs entirely through a pre-filled **WhatsApp** message — no backend.
 ## What's on the page
 
 - **Brand logo** — clean *NINNYO / FLOWERS* wordmark set in Botanical Green in the header (per the brand system). The social share card (`og-image.jpg` / `api/og.js`), favicon (`favicon.svg`) and app / home-screen icons (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) are all brand-generated in the Ivory + Botanical Green palette. The original raster logos (`ninnyo-flowers-logo.png`, `header-wordmark.png`) remain in the repo but are no longer referenced by the page.
-- **Hero** — a full-bleed, scroll-driven `BUD → OPENING → BLOOM` background sequence. The fixed copy sits over a directional ivory wash, with no image card or visible frame. The final bloom is shown as a static fallback when reduced motion is preferred.
+- **Hero** — an editorial arched-photo, scroll-driven `BUD → OPENING → BLOOM` background sequence. The text remains visible alongside the photograph; on phones the photograph sits above the copy. The scroll-driven layers preserve a fully opaque base, and the entire sequence uses native scrolling. The static fallback is the final bloom. The final bloom is shown as a static fallback when reduced motion is preferred.
 - **Bouquet picker (`#pick`)** — 8 hand-named bouquets at 79 ₪ each (רוני / גלי / נוגה / טל / ליבי / ניצן / יערה / שחר). **Multi-select cart** with per-bouquet quantity steppers, a live summary chip, a "המשך להזמנה" button, and a **sticky mini-cart** that follows while browsing. The whole selection is itemized (per-item + total) into the WhatsApp order.
 - **Rich order form** — recipient, occasion, timing, destination, sender name, recipient phone, secret-surprise toggle, and notes — all folded into **one** pre-filled WhatsApp message to the shop.
 - **Delivery types**, real "from the field" photo gallery, and reasons-to-send.
@@ -88,3 +88,6 @@ URL once with a query suffix (e.g. `?v=2`) to bypass its cache.
 
 ## Legal pages
 See `docs/LEGAL_RELEASE_CHECKLIST.md` for the outstanding compliance verification checklist. Optional Cloudflare analytics is opt-in from footer privacy settings. The WhatsApp order flow remains unchanged except for the added notice and noreferrer.
+
+### Mobile bloom
+The mobile image has its own sticky viewport and approximately 1.25 viewport heights of native scroll runway (minimum 640 px), with a final hold. The copy follows the story. A skip link and reduced-motion fallback avoid trapping visitors. CI checks short, tall, landscape and reduced-motion Chromium viewports.
