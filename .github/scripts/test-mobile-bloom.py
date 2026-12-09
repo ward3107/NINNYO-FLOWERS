@@ -38,8 +38,11 @@ with sync_playwright() as p:
             assert abs(m["mediaTop"])<3,(width,height,m)
         back=scroll_and_measure(.20)
         assert back["p"]<.4 and back["bloom"]<.01,(width,height,back)
-        # Navigation must remain native and the user can bypass the story.
-        page.locator(".bloom-mobile-guide a").click()
+        # The story must show the flower alone; the regular catalog link remains available.
+        for selector in [".bloom-mobile-guide", ".bloom-meta", ".hero-scroll-cue"]:
+            assert not page.locator(selector).is_visible(), (width,height,selector)
+        assert page.locator(".hero-photo").evaluate("(el) => getComputedStyle(el).borderRadius") == "0px"
+        page.locator(".hero-catalog-link").click()
         page.wait_for_timeout(1100)
         assert page.evaluate("location.hash")== "#pick"
         assert abs(page.locator("#pick").bounding_box()["y"])<height
